@@ -37,8 +37,9 @@ class TestDateread(unittest.TestCase):
                             2016, 06, 02, 20, 45, 28, 166000)
 
     def test_pacemaker(self):
+        # pacemaker lines carry no year, so the reader assumes the current one
         self.assertDateRead('Jun 26 06:00:22 [13084]',
-                            2016, 06, 26, 06, 00, 22, 000000)
+                            datetime.date.today().year, 06, 26, 06, 00, 22, 000000)
 
     def test_apache(self):
         self.assertDateRead('[Wed Jun 22 15:12:20.427073 2016] [wsgi:error]',
